@@ -1,0 +1,44 @@
+:root {
+  color-scheme: light;
+  --background: #edf2f1;
+  --foreground: #142c2b;
+  --muted: #465e5b;
+  --accent: #085e54;
+  --line: #c0d0ce;
+  --paper: #fff;
+  font-family: system-ui, sans-serif;
+  color: var(--foreground);
+  background: var(--background);
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; }
+header, main { max-width: 70rem; margin: auto; padding: 1.25rem clamp(1rem, 5vw, 4rem); }
+header { padding-top: clamp(1.5rem, 7vw, 4rem); padding-bottom: 0; }
+header p { color: var(--muted); max-width: 36rem; }
+.eyebrow { font-size: .75rem; letter-spacing: .15em; font-weight: 700; }
+h1 { font-size: clamp(2rem, 5vw, 3.25rem); line-height: 1.08; letter-spacing: -.035em; margin: 0; }
+h2 { margin: 0 0 .6rem; font-size: 1.3rem; }
+h3 { font-size: 1rem; margin: .75rem 0 .25rem; }
+nav, .row { display: flex; flex-wrap: wrap; gap: .6rem; }
+nav { margin-bottom: 1rem; }
+nav a { color: var(--accent); padding: .6rem .8rem; background: var(--paper); border-radius: 1rem; }
+.grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+.wide { grid-column: 1 / -1; }
+.panel { background: var(--paper); padding: clamp(1rem, 3vw, 1.6rem); border: 1px solid var(--line); border-radius: .9rem; }
+#gate { max-width: 30rem; }
+#status { color: var(--accent); }
+form { display: grid; gap: .45rem; }
+form button { justify-self: start; margin-top: .3rem; }
+label { display: block; font-weight: 600; font-size: .9rem; }
+input, select, textarea, button { font: inherit; min-width: 0; }
+input:not([type=checkbox]), select, textarea { width: 100%; border: 1px solid var(--line); padding: .55rem; border-radius: .35rem; background: var(--paper); }
+button { cursor: pointer; color: white; background: var(--accent); border: 1px solid var(--accent); border-radius: .45rem; padding: .55rem .8rem; }
+button:disabled { opacity: .6; cursor: default; }
+button.secondary { color: var(--accent); background: var(--paper); }
+a:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible, button:focus-visible { outline: 3px solid #c1811c; outline-offset: 2px; }
+.muted, footer { color: var(--muted); }
+.reply, li { white-space: pre-wrap; overflow-wrap: anywhere; }
+li { margin: .4rem 0; }
+li button { margin-left: .6rem; }
+@media (max-width: 44rem) { .grid { grid-template-columns: minmax(0, 1fr); } }

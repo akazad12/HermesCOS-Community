@@ -1,0 +1,9 @@
+[project]
+name = "hermescos-community"
+version = "0.1.0"
+description = "A local HermesCOS demonstration with synthetic integrations"
+requires-python = ">=3.12"
+dependencies = []
+
+[tool.setuptools.package-data]
+hermes_community = ["web/*", "demo/*"]

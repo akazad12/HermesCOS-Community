@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HermesCOS Community</title>
+<link rel="stylesheet" href="/style.css">
+<script src="/barcode.js" defer></script>
+<script src="/app.js" defer></script>
+</head>
+<body>
+<header>
+  <p class="eyebrow">HERMESCOS / COMMUNITY</p>
+  <h1>Your personal dashboard</h1>
+  <p>A local workspace for planning, questions and notes. This session uses fictional records.</p>
+</header>
+<main>
+  <section id="gate" class="panel">
+    <h2>Unlock this session</h2>
+    <form id="unlock">
+      <label for="code">Code from the terminal</label>
+      <input id="code" type="password" required autocomplete="off" maxlength="128">
+      <button>Unlock</button>
+    </form>
+  </section>
+  <p id="status" role="status" aria-live="polite"></p>
+  <div id="workspace" hidden>
+    <nav aria-label="Dashboard sections">
+      <a href="#assistant">Assistant</a><a href="#calendar">Calendar</a><a href="#beauty">Beauty</a>
+      <a href="#health">Health</a><a href="#knowledge">Knowledge</a>
+    </nav>
+    <div class="grid">
+      <section class="panel wide" id="assistant">
+        <h2>Hermes Assistant</h2>
+        <form id="ask">
+          <label for="question">Ask about your demo calendar, health or notes</label>
+          <textarea id="question" required maxlength="2000" rows="2"></textarea>
+          <label id="model-option" hidden><input id="local" type="checkbox"> Send this prompt to local Ollama</label>
+          <button>Ask Hermes</button>
+        </form>
+        <p class="reply" id="answer" aria-live="polite"></p>
+      </section>
+      <section class="panel" id="calendar">
+        <h2>Calendar</h2>
+        <p class="muted">Mock calendar · timezone-free demo times</p>
+        <ul id="events"></ul>
+        <form id="proposal">
+          <label for="operation">Change</label>
+          <select id="operation"><option value="create">Add event</option><option value="edit">Edit event</option><option value="cancel">Cancel event</option></select>
+          <label for="event-id">Event to edit or cancel</label><select id="event-id"></select>
+          <label for="title">Title</label><input id="title" maxlength="100">
+          <label for="start">Start</label><input id="start" type="datetime-local">
+          <label for="end">End</label><input id="end" type="datetime-local">
+          <button>Preview change</button>
+        </form>
+        <div id="review" hidden>
+          <h3>Review calendar change</h3>
+          <p class="reply" id="comparison"></p>
+          <button id="approve" type="button">Approve</button>
+          <button id="decline" type="button" class="secondary">Decline</button>
+        </div>
+      </section>
+      <section class="panel" id="beauty">
+        <h2>Beauty Center</h2>
+        <p class="muted">Scan a photo of one barcode. The image stays in your browser.</p>
+        <label for="photo">Choose photo</label><input id="photo" type="file" accept="image/jpeg,image/png,image/webp">
+        <form id="product-lookup">
+          <label for="barcode">Barcode</label><input id="barcode" inputmode="numeric" maxlength="14" required>
+          <button>Find product</button>
+        </form>
+        <p id="product" aria-live="polite">Lookup uses the demo catalog.</p>
+        <ul id="catalog"></ul>
+      </section>
+      <section class="panel" id="health">
+        <h2>HealthBridge</h2>
+        <p class="muted">Synthetic adapter · no paired device</p>
+        <div class="row">
+          <button id="consent" type="button">Allow synthetic source</button>
+          <button id="import" type="button" class="secondary">Import demo observations</button>
+        </div>
+        <ul id="observations"></ul>
+      </section>
+      <section class="panel" id="knowledge">
+        <h2>Knowledge and memory</h2>
+        <form id="note">
+          <label for="note-text">Save a note for this session</label>
+          <textarea id="note-text" required maxlength="500" rows="2"></textarea>
+          <button>Save note</button>
+        </form>
+        <ul id="notes"></ul>
+      </section>
+    </div>
+    <footer><p>Session changes disappear when the server stops.</p><button class="secondary" id="reset" type="button">Reset demo</button> <button class="secondary" id="lock" type="button">Lock</button></footer>
+  </div>
+</main>
+</body>
+</html>
