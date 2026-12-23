@@ -11,7 +11,7 @@ The file allowlist excludes personal health records, real calendar events, conve
 | Check | Result |
 | --- | --- |
 | Gitleaks 8.30.1 directory scan, built-in rules and redacted output | Passed |
-| Allowlist and UTF-8 checks | Passed, 22 files |
+| Allowlist and UTF-8 checks | Passed, 23 files |
 | Personal-information patterns across file contents | Passed for personal paths, email patterns, non-loopback IPv4, Tailscale suffixes, UUIDs and credential markers |
 | File metadata | Verified no symlinks or exported extended attributes |
 | Dependency manifest and static Python import inventory | Zero third-party runtime dependencies. JavaScript uses browser APIs without downloaded packages |
@@ -25,4 +25,4 @@ Tests inject HTTP input and capture output in memory. Socket and DNS creation ar
 
 Pattern scanning and review cannot prove that no sensitive material exists. The audit covers this local export and does not certify the operating system, Python, browser, optional Ollama service or future additions. There are no third-party runtime packages to check against a package vulnerability database. Runtime patch status remains an installation concern.
 
-Physical-device UI, real camera photos and local model inference remain unverified. The app's responsive layout is included for review. Calendar and HealthBridge are synthetic and have no native permissions or live service connectivity. Production-grade network exposure and encrypted durable storage are outside this release. Public redistribution requires an approved license and rights review for the extracted decoder.
+Physical-device UI, real camera photos and local model inference remain unverified. The app's responsive layout is included for review. Calendar and HealthBridge are synthetic and have no native permissions or live service connectivity. Production-grade network exposure and encrypted durable storage are outside this release. Apache License 2.0 has been adopted locally. Public redistribution still requires owner approval and a rights review for the extracted decoder.

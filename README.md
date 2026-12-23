@@ -21,4 +21,4 @@ Open the loopback address printed in your terminal and enter that session's unlo
 
 The export models integration boundaries without a production receiver, Apple Health or EventKit access, durable personal storage, cloud inference or an OpenAI API connector. The Ollama request contract and barcode decoder were tested with fixtures. Actual local model responses, browser image decoding and physical-device use remain unverified.
 
-See [architecture](docs/ARCHITECTURE.md), [security](SECURITY.md) and the [export audit](docs/AUDIT.md). This repository is prepared for local review in GitHub Desktop. Publication and licensing are pending owner approval.
+See [architecture](docs/ARCHITECTURE.md), [security](SECURITY.md) and the [export audit](docs/AUDIT.md). This repository is prepared for local review in GitHub Desktop. Licensed under [Apache License 2.0](LICENSE). Publication is pending owner approval.

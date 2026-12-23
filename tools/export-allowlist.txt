@@ -1,6 +1,7 @@
 .env.example
 .gitignore
 CONTRIBUTING.md
+LICENSE
 README.md
 SECURITY.md
 docs/ARCHITECTURE.md
